@@ -1,0 +1,12 @@
+{
+  "name": "grounded-or-not",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic reference text claim checker",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
