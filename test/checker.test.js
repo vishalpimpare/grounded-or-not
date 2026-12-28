@@ -32,6 +32,24 @@ test('different durations and percentages cannot be supported', () => {
   }
 });
 
+test('conflicting values explain the exact mismatch', () => {
+  const result = checkClaims(
+    'Customers can return items within 30 days.',
+    'Customers can return items within 90 days.'
+  )[0];
+  assert.equal(result.verdict, 'Unsupported');
+  assert.match(result.explanation, /answer uses 90, while the reference uses 30/i);
+});
+
+test('unit and negation conflicts have clear explanations', () => {
+  const unit = checkClaims('Refunds take 7 business days.', 'Refunds take 7 calendar days.')[0];
+  assert.equal(unit.verdict, 'Unsupported');
+  assert.match(unit.explanation, /calendar day.*business day/i);
+  const negation = checkClaims('Customers can request refunds.', 'Customers cannot request refunds.')[0];
+  assert.equal(negation.verdict, 'Unsupported');
+  assert.match(negation.explanation, /disagree about whether/i);
+});
+
 test('dates are normalized and conflicting dates are rejected', () => {
   const reference = 'The deadline is January 15, 2026.';
   assert.equal(checkClaims(reference, 'The deadline is 2026-01-15.')[0].verdict, 'Supported');

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="Check whether answer claims match a reference policy. Private, deterministic, and free to try in your browser.">
+    <title>Grounded or Not — evidence checker</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/web.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Grounded or Not home">
+        <span class="brand-mark" aria-hidden="true">G<span>·</span>N</span>
+        <span>Grounded <span class="brand-muted">or Not</span></span>
+      </a>
+      <a class="github-link" href="https://github.com/vishalpimpare/grounded-or-not" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A small, transparent fact check</p>
+        <h1 id="page-title">Does the answer<br><span>match the evidence?</span></h1>
+        <p class="hero-copy">Compare an answer with a source document. Review every claim, see the closest evidence, and spot conflicts in numbers, dates, units, and negation.</p>
+        <div class="privacy-note"><span aria-hidden="true">◉</span> Your text stays in this browser. Nothing is sent to a server.</div>
+      </section>
+
+      <section class="checker-layout" aria-label="Claim checker">
+        <form id="checker-form" class="input-panel">
+          <div class="panel-heading">
+            <div><span class="step">01</span><h2>Give it a source</h2></div>
+            <label class="file-button" for="reference-file">Load .txt or .md</label>
+            <input class="visually-hidden" id="reference-file" type="file" accept=".txt,.md,text/plain,text/markdown">
+          </div>
+          <label class="field-label" for="reference">Reference document <span>Policy, guide, or notes</span></label>
+          <textarea id="reference" name="reference" rows="9" placeholder="Paste the source text the answer should be checked against…" required></textarea>
+          <div class="character-count" id="reference-count">0 characters</div>
+
+          <div class="panel-heading answer-heading">
+            <div><span class="step">02</span><h2>Check an answer</h2></div>
+            <label class="file-button" for="answer-file">Load .txt or .md</label>
+            <input class="visually-hidden" id="answer-file" type="file" accept=".txt,.md,text/plain,text/markdown">
+          </div>
+          <label class="field-label" for="answer">Answer to check <span>Claims are checked separately</span></label>
+          <textarea id="answer" name="answer" rows="6" placeholder="Paste the answer you want to verify…" required></textarea>
+          <div class="character-count" id="answer-count">0 characters</div>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit"><span aria-hidden="true">◎</span> Check claims</button>
+            <button class="button button-quiet" id="clear-button" type="button">Clear</button>
+          </div>
+          <p class="form-note">This is a careful text matcher, not a guarantee of truth. Read the source and review each result.</p>
+        </form>
+
+        <section class="results-panel" aria-labelledby="results-title">
+          <div class="results-heading">
+            <div><span class="step">03</span><h2 id="results-title">Review the evidence</h2></div>
+            <div class="report-actions">
+              <button class="icon-button" id="copy-button" type="button" disabled>Copy report</button>
+              <button class="icon-button" id="download-button" type="button" disabled>Download</button>
+            </div>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true"><span>“</span><span class="empty-line"></span><span class="empty-line short"></span><span class="empty-check">✓</span></div>
+            <h3>Your review will appear here</h3>
+            <p>Add a reference and answer, or load a sample to see how the checker works.</p>
+            <div class="sample-row">
+              <label class="visually-hidden" for="example-select">Choose an example</label>
+              <select id="example-select">
+                <option value="0">Supported example</option>
+                <option value="1">Conflicting number example</option>
+                <option value="2">Mixed result example</option>
+              </select>
+              <button class="button button-secondary" id="load-example" type="button">Load example</button>
+            </div>
+          </div>
+          <div id="results" class="results-content" hidden aria-live="polite">
+            <div class="summary-card" id="summary-card">
+              <div><span class="summary-kicker">Overall result</span><h3 id="overall-verdict"></h3><p id="overall-note"></p></div>
+              <div class="summary-mark" id="summary-mark" aria-hidden="true"></div>
+            </div>
+            <div class="count-row" id="count-row" aria-label="Claim verdict counts"></div>
+            <div class="claim-list" id="claim-list"></div>
+          </div>
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="how-section" aria-labelledby="how-title">
+        <div><p class="eyebrow">How to read it</p><h2 id="how-title">Evidence first. Verdict second.</h2><p>Grounded or Not checks wording and important values. A verdict is a useful signal to review, not a substitute for judgment.</p></div>
+        <div class="verdict-guide">
+          <article><span class="guide-dot supported"></span><h3>Supported</h3><p>The reference and claim match in words, order, and values.</p></article>
+          <article><span class="guide-dot partial"></span><h3>Partially supported</h3><p>Some details match, but the reference does not establish the full claim.</p></article>
+          <article><span class="guide-dot unsupported"></span><h3>Unsupported</h3><p>No close match was found, or an important detail conflicts.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>Grounded or Not</span><span>Deterministic checks · Runs locally · Built with plain JavaScript</span></footer>
+  </body>
+</html>
