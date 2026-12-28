@@ -96,7 +96,20 @@ function compareClaim(claim, evidence) {
   }
   // A conflicting value or negation overrides lexical overlap.
   if ((!valuesMatch || unitConflict || !negationMatches) && shared.length >= 2) {
-    return { verdict: 'Unsupported', explanation: 'A value, unit or negation conflicts with or is missing from the closest reference statement.', score };
+    let explanation = 'An important detail conflicts with the closest reference statement.';
+    if (!valuesMatch) {
+      const mismatch = claimValues.findIndex((value, index) => evidenceValues[index] !== value);
+      explanation = 'The answer uses ' + claimValues[mismatch] +
+        ', while the reference uses ' + (evidenceValues[mismatch] ?? 'no matching value') + '.';
+    } else if (unitConflict) {
+      const mismatch = claimQuantities.findIndex((quantity, index) =>
+        quantity.unit && evidenceQuantities[index]?.unit && quantity.unit !== evidenceQuantities[index].unit);
+      explanation = 'The answer uses ' + claimQuantities[mismatch].unit +
+        ', while the reference uses ' + evidenceQuantities[mismatch].unit + '.';
+    } else if (!negationMatches) {
+      explanation = 'The answer and reference disagree about whether this action is allowed or required.';
+    }
+    return { verdict: 'Unsupported', explanation, score };
   }
   if (shared.length >= 2 && score >= 0.4) {
     return { verdict: 'Partially Supported', explanation: 'Some words match, but the full claim is not established by this reference statement.', score };
