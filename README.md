@@ -16,7 +16,7 @@ Install Node.js 18 or newer, open a terminal in this folder, and run:
 npm.cmd run web
 ```
 
-Open http://localhost:3000 in your browser. Press Ctrl+C in the terminal to stop it. The local server only serves the project files; checking still runs in your browser.
+Open http://localhost:3000 in your browser. Press Ctrl+C in the terminal to stop it. The local server serves only the files used by the web app, not repository configuration or environment files; checking still runs in your browser.
 
 ## Use the command-line version
 
@@ -63,5 +63,6 @@ The workflow in `.github/workflows/pages.yml` tests the project and deploys the 
 - `src/examples.js` contains the sample reference and answers.
 - `src/cli.js` provides the command-line workflow.
 - `src/web-server.js` serves the web files on localhost without a dependency.
+- `src/public-files.js` lists the exact files the local server may serve.
 - `test/checker.test.js` checks the verdicts and important-value conflicts.
 - `.github/workflows/pages.yml` tests and deploys the site.
