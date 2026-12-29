@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/cli.js",
     "web": "node src/web-server.js",
-    "build": "node --check src/checker.js && node --check src/cli.js && node --check src/web.js && node --check src/web-server.js",
+    "build": "node --check src/checker.js && node --check src/cli.js && node --check src/web.js && node --check src/public-files.js && node --check src/web-server.js",
     "test": "node --test"
   },
   "engines": { "node": ">=18" }
